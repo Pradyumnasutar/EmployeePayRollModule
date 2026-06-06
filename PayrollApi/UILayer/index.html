@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Payroll Run Module</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Employee Payroll Run</h1>
+            <p class="subtitle">HR payroll processing — select a month, run payroll, and review results.</p>
+        </header>
+
+        <section class="card controls">
+            <div class="form-row">
+                <label for="monthSelect">Month</label>
+                <select id="monthSelect"></select>
+            </div>
+            <div class="form-row">
+                <label for="yearInput">Year</label>
+                <input type="number" id="yearInput" min="2000" max="2100" value="2026">
+            </div>
+            <div class="button-row">
+                <button id="runPayrollBtn" class="btn primary">Run Payroll</button>
+                <button id="loadPayrollBtn" class="btn secondary">Load Results</button>
+            </div>
+        </section>
+
+        <div id="statusMessage" class="status hidden" role="alert"></div>
+        <div id="loadingIndicator" class="loading hidden">Processing...</div>
+
+        <section id="summarySection" class="card hidden">
+            <h2>Run Summary</h2>
+            <div class="summary-grid">
+                <div><span>Run ID</span><strong id="summaryRunId">-</strong></div>
+                <div><span>Period</span><strong id="summaryPeriod">-</strong></div>
+                <div><span>Employees</span><strong id="summaryEmployees">-</strong></div>
+                <div><span>Total Net Pay</span><strong id="summaryTotalNet">-</strong></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="table-header">
+                <h2>Payroll Results</h2>
+                <div class="pagination-controls hidden" id="paginationControls">
+                    <button id="prevPageBtn" class="btn secondary">Previous</button>
+                    <span id="pageInfo">Page 1</span>
+                    <button id="nextPageBtn" class="btn secondary">Next</button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table id="payrollTable">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Basic Salary</th>
+                            <th>Working Days</th>
+                            <th>Days Present</th>
+                            <th>Gross Pay</th>
+                            <th>PF</th>
+                            <th>Prof. Tax</th>
+                            <th>Net Pay</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payrollTableBody">
+                        <tr>
+                            <td colspan="10" class="empty-state">Select a month and load or run payroll to see results.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <div id="payslipModal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content" id="payslipPrintArea">
+            <button id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
+            <h2>Payslip</h2>
+            <div id="payslipContent"></div>
+            <button id="printPayslipBtn" class="btn primary">Print Payslip</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
